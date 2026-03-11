@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Room Allocation System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <h1>Hostel Room Allocation System</h1>
+    <p class="subtitle">Manage student room assignments and track current allocations</p>
+
+    <div class="tabs">
+      <button class="tab-button active" data-tab="allocations">Current Allocations</button>
+      <button class="tab-button" data-tab="allocate">Allocate Room</button>
+    </div>
+
+    <div class="tab-content active" id="allocations">
+      <div class="stats">
+        <div class="card stat">
+          <h2 id="totalAllocations">0</h2>
+          <p>Total Allocations</p>
+        </div>
+        <div class="card stat">
+          <h2 id="buildingsOccupied">0</h2>
+          <p>Buildings Occupied</p>
+        </div>
+        <div class="card stat">
+          <h2 id="filteredResults">0</h2>
+          <p>Filtered Results</p>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by name, ID, email, or room...">
+      </div>
+
+      <div id="allocationsList" class="allocations-list">
+        </div>
+    </div>
+
+    <div class="tab-content" id="allocate">
+      <form id="allocationForm" class="card form">
+        <h2>Allocate Room to Student</h2>
+
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" required autocomplete="off">
+
+        <label for="idNo">ID Number</label>
+        <input type="text" id="idNo" placeholder="Generated automatically" required readonly>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="e.g., student@example.com" required autocomplete="off">
+
+        <label for="roomNo">Room Number</label>
+        <input type="text" id="roomNo" placeholder="e.g., A101, B205" required autocomplete="off">
+
+        <label for="date">Date of Allocation</label>
+        <input type="date" id="date" required autocomplete="off">
+
+        <input type="hidden" id="editId">
+
+        <button type="submit" class="btn">Allocate Room</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
